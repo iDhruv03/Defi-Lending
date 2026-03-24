@@ -5,20 +5,20 @@
 //  the decision back to the smart contract.
 // ─────────────────────────────────────────────────────────────────────────────
 require("dotenv").config();
-const express  = require("express");
-const cors     = require("cors");
-const morgan   = require("morgan");
-const { ethers } = require("ethers");
-const fs       = require("fs");
-const path     = require("path");
+import express, { json } from "express";
+import cors from "cors";
+import morgan from "morgan";
+import { ethers } from "ethers";
+import { existsSync, readFileSync } from "fs";
+import { join } from "path";
 
-const { evaluateLoan, computeCreditScore } = require("./creditScoring");
+import { evaluateLoan, computeCreditScore } from "./creditScoring";
 
 const app  = express();
 const PORT = process.env.PORT || 3001;
 
 app.use(cors());
-app.use(express.json());
+app.use(json());
 app.use(morgan("dev"));
 
 // ─────────────────────────────────────────────
@@ -30,16 +30,16 @@ let oracleSigner = null;
 
 function loadContract() {
   try {
-    const deploymentPath = path.join(__dirname, "../deployment.json");
-    const abiPath        = path.join(__dirname, "./abi/LendingProtocol.json");
+    const deploymentPath = join(__dirname, "../deployment.json");
+    const abiPath        = join(__dirname, "./abi/LendingProtocol.json");
 
-    if (!fs.existsSync(deploymentPath) || !fs.existsSync(abiPath)) {
+    if (!existsSync(deploymentPath) || !existsSync(abiPath)) {
       console.warn("⚠️  deployment.json or ABI not found. Run deploy first.");
       return;
     }
 
-    const deployment = JSON.parse(fs.readFileSync(deploymentPath, "utf8"));
-    const { abi, address } = JSON.parse(fs.readFileSync(abiPath, "utf8"));
+    const deployment = JSON.parse(readFileSync(deploymentPath, "utf8"));
+    const { abi, address } = JSON.parse(readFileSync(abiPath, "utf8"));
 
     const rpcUrl     = process.env.RPC_URL || "http://127.0.0.1:8545";
     const privateKey = process.env.ORACLE_PRIVATE_KEY;
