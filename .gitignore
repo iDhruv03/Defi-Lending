@@ -1,0 +1,34 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment variables
+.env
+.env.*
+
+# Dependency folders
+node_modules/
+vendor/
+
+# Build output
+dist/
+build/
+out/
+
+# Cache
+.cache/
+*.cache
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# System files
+*.tmp
+*.temp
