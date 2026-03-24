@@ -1,0 +1,40 @@
+{
+  "_format": "hh-sol-cache-2",
+  "files": {
+    "/Users/dhruv/Documents/research paper/defi-lending/contracts/LendingProtocol.sol": {
+      "lastModificationDate": 1774095334383,
+      "contentHash": "3a112746daade08f0a71496c7af5e9eb",
+      "sourceName": "contracts/LendingProtocol.sol",
+      "solcConfig": {
+        "version": "0.8.19",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.19"
+      ],
+      "artifacts": [
+        "LendingProtocol"
+      ]
+    }
+  }
+}
